@@ -23,19 +23,48 @@ namespace DSA.Lab02
         public void Push(T item)
         {
             // TODO: place the item at the logical top and update the state.
-            throw new NotImplementedException();
+            if (Count < Capacity)
+            {
+                _items[Count] = item;
+                _count++;
+            }
+            else
+            {
+                throw new InvalidOperationException();
+            }
+            
+            // throw new NotImplementedException();
         }
 
         public T Peek()
         {
             // TODO: return the logical top without removing it.
-            throw new NotImplementedException();
+            if (Count > 0)
+            {
+                return _items[Count - 1];
+            }
+            else
+            {
+                throw new InvalidOperationException();
+            }
+            // throw new NotImplementedException();
         }
 
         public T Pop()
         {
             // TODO: remove and return the logical top.
-            throw new NotImplementedException();
+            if (Count > 0)
+            {
+                _count--;
+                T item = _items[Count];
+                _items[Count] = default(T);
+                return item;
+            }
+            else
+            {
+                throw new InvalidOperationException();
+            }
+            // throw new NotImplementedException();
         }
     }
 }

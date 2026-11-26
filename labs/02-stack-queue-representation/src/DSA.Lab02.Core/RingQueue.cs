@@ -25,19 +25,49 @@ namespace DSA.Lab02
         public void Enqueue(T item)
         {
             // TODO: write at tail, advance tail with wrap-around, update count.
-            throw new NotImplementedException();
+            if (Count < Capacity)
+            {
+                _items[_tail] = item;
+                _tail = (_tail + 1) % Capacity;
+                _count = Count + 1 > Capacity ? Capacity : Count + 1;
+            }
+            else
+            {
+                throw new InvalidOperationException();
+            }
+            // throw new NotImplementedException();
         }
 
         public T Peek()
         {
             // TODO: return the item at head without removing it.
-            throw new NotImplementedException();
+            if (Count > 0)
+            {
+                return _items[_head];
+            }
+            else 
+            {
+                throw new InvalidOperationException();
+            }
+            // throw new NotImplementedException();
         }
 
         public T Dequeue()
         {
             // TODO: read/clear at head, advance head with wrap-around, update count.
-            throw new NotImplementedException();
+            if (Count > 0)
+            {
+                T item = _items[_head];
+                _items[_head] = default(T);
+                _count = Count - 1 < 0 ? 0 : Count - 1;
+                _head = (_head + 1) % Capacity;
+                return item;
+            }
+            else
+            {
+                throw new InvalidOperationException();
+            }
+            // throw new NotImplementedException();
         }
     }
 }
