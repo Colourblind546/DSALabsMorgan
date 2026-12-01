@@ -28,20 +28,58 @@ namespace DSA.Lab03
         public void Set(int key, TValue value)
         {
             // TODO: search only the correct bucket, replace or append.
-            throw new NotImplementedException();
+
+            int bucketToCheck = key % BucketCount;
+
+            for (int i = 0; i < _buckets[bucketToCheck].Count; i++)
+            {
+                if (_buckets[bucketToCheck][i].Key == key)
+                {
+                    _buckets[bucketToCheck][i] = new Entry<TValue>(key, value);
+                    return;
+                }
+            }
+            _buckets[bucketToCheck].Add(new Entry<TValue>(key, value));
+            _count++;
+
+            // throw new NotImplementedException();
         }
 
         public bool TryGetValue(int key, out TValue value)
         {
             // TODO: search only the correct bucket.
+
+            int bucketToCheck = key % BucketCount;
+
+            for (int i = 0; i < _buckets[bucketToCheck].Count; i++) 
+            {
+                if (_buckets[bucketToCheck][i].Key == key)
+                {
+                    value = _buckets[bucketToCheck][i].Value;
+                    return true;
+                }
+            }
             value = default!;
-            throw new NotImplementedException();
+            return false;
+            // throw new NotImplementedException();
         }
 
         public bool ContainsKey(int key)
         {
             // TODO: reuse the lookup behavior if useful.
-            throw new NotImplementedException();
+
+            int bucketToCheck = key % BucketCount;
+
+            foreach (Entry<TValue> entry in _buckets[bucketToCheck])
+            {
+                if (entry.Key == key)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+            // throw new NotImplementedException();
         }
 
         private int GetBucketIndex(int key)
